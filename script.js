@@ -1,6 +1,9 @@
 'use strict';
 
-
+/* =========================================================
+   ISET Radès — semester data (credits and coefficients)
+   Source: "Tronc Commun" semester tables (Semestre 1, Semestre 2)
+   ========================================================= */
 const SEMESTERS = {
   1: {
     id: 1,
@@ -116,6 +119,18 @@ const SEMESTERS = {
   }
 };
 
+/* =========================================================
+   Calculation logic
+   - A UE is validated when all its ECUE grades are entered and
+     its coefficient-weighted average is 10.00 or more.
+   - A validated UE earns all its credits. Otherwise it earns 0.
+   - Semester moyenne = average of ECUE grades weighted by ECUE
+     coefficients (equal to UE averages weighted by UE coefficients).
+   - Decision for one semester:
+       all UEs validated + moyenne >= 10  -> validated (all credits)
+       moyenne >= 10, some UE below 10   -> credits (admitted by credits)
+       moyenne < 10                      -> failed
+   ========================================================= */
 function round2(value) {
   return Math.round((value + Number.EPSILON) * 100) / 100;
 }
@@ -275,15 +290,15 @@ function getDecisionCopy(result) {
   };
 }
 
-
+/* =========================================================
+   Page behaviour
+   ========================================================= */
 function initApp() {
   const byId = (id) => document.getElementById(id);
   const els = {
     chooser: byId('chooser'),
-    chooserBrand: byId('chooserBrand'),
     chooserTitle: byId('chooser-title'),
     calculator: byId('calculator'),
-    homeLink: byId('homeLink'),
     changeSemester: byId('changeSemester'),
     headerSemester: byId('headerSemester'),
     calcEyebrow: byId('calcEyebrow'),
@@ -491,11 +506,6 @@ function initApp() {
   });
 
   els.changeSemester.addEventListener('click', () => showChooser(true));
-  els.homeLink.addEventListener('click', (event) => {
-    event.preventDefault();
-    showChooser(false);
-  });
-  els.chooserBrand.addEventListener('click', (event) => event.preventDefault());
 
   els.ueList.addEventListener('input', (event) => {
     const input = event.target.closest('.grade-input');
@@ -540,7 +550,7 @@ function initApp() {
   });
 }
 
-
+/* Exports for a quick Node check. Browsers ignore this block. */
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = { SEMESTERS, computeResults, parseGrade, round2, getDecisionCopy };
 }
