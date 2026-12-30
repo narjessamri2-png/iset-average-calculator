@@ -1,9 +1,6 @@
 'use strict';
 
-/* =========================================================
-   ISET Radès — semester data (credits and coefficients)
-   Source: "Tronc Commun" semester tables (Semestre 1, Semestre 2)
-   ========================================================= */
+
 const SEMESTERS = {
   1: {
     id: 1,
@@ -119,18 +116,7 @@ const SEMESTERS = {
   }
 };
 
-/* =========================================================
-   Calculation logic
-   - A UE is validated when all its ECUE grades are entered and
-     its coefficient-weighted average is 10.00 or more.
-   - A validated UE earns all its credits. Otherwise it earns 0.
-   - Semester moyenne = average of ECUE grades weighted by ECUE
-     coefficients (equal to UE averages weighted by UE coefficients).
-   - Decision for one semester:
-       all UEs validated + moyenne >= 10  -> validated (all credits)
-       moyenne >= 10, some UE below 10   -> credits (admitted by credits)
-       moyenne < 10                      -> failed
-   ========================================================= */
+
 function round2(value) {
   return Math.round((value + Number.EPSILON) * 100) / 100;
 }
