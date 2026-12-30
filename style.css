@@ -59,7 +59,7 @@ img, svg { display: block; }
 :focus-visible { outline: 3px solid rgba(47, 134, 246, .55); outline-offset: 3px; }
 h1[tabindex="-1"]:focus { outline: none; }
 
-/* ================= Semester chooser ================= */
+
 .chooser {
   position: relative;
   min-height: 100vh;
@@ -303,7 +303,7 @@ h1[tabindex="-1"]:focus { outline: none; }
   to { opacity: 1; transform: none; }
 }
 
-/* ================= Calculator shell ================= */
+
 .calculator {
   min-height: 100vh;
   background:
@@ -415,7 +415,7 @@ h1[tabindex="-1"]:focus { outline: none; }
 }
 .ue-list, .calc-sidebar { min-width: 0; }
 
-/* ================= UE cards ================= */
+
 .ue-card {
   position: relative;
   margin-bottom: 18px;
@@ -611,7 +611,7 @@ h1[tabindex="-1"]:focus { outline: none; }
   color: var(--danger);
 }
 
-/* ================= Summary panel ================= */
+
 .calc-sidebar {
   position: sticky;
   top: 90px;
@@ -890,7 +890,7 @@ h1[tabindex="-1"]:focus { outline: none; }
 .calc-footer strong { font-weight: 700; color: var(--ink); }
 .footer-right { white-space: nowrap; color: #7d91ab; }
 
-/* ================= Responsive ================= */
+
 @media (max-width: 1020px) {
   .calc-layout { grid-template-columns: 1fr; }
   .calc-sidebar {
