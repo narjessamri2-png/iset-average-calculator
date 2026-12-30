@@ -276,9 +276,6 @@ function getDecisionCopy(result) {
   };
 }
 
-/* =========================================================
-   Page behaviour
-   ========================================================= */
 function initApp() {
   const byId = (id) => document.getElementById(id);
   const els = {
