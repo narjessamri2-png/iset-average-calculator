@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ISET Radès LMD calculator: enter your ECUE grades to get your semester moyenne, credits and pass status.">
+  <meta name="theme-color" content="#0A2348">
+  <title>ISET Radès — Semester Moyenne &amp; Credits Calculator</title>
+  <link rel="icon" type="image/jpeg" href="assets/logoiset.jpg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+
+  <!-- ================= SEMESTER CHOOSER ================= -->
+  <section class="chooser" id="chooser" aria-labelledby="chooser-title">
+    <header class="chooser-top">
+        <span class="brand__text">
+          <span class="brand__name">ISET RADÈS</span>
+          <span class="brand__sub">Institut Supérieur des Études Technologiques</span>
+        </span>
+      </a>
+      <span class="top-pill">LMD credit calculator</span>
+    </header>
+
+    <div class="chooser-content">
+      <div class="chooser-copy">
+        <p class="eyebrow">Academic results · 30 credits per semester</p>
+        <h1 id="chooser-title" tabindex="-1">Your <span class="hl-blue">moyenne.</span><br>Your <span class="hl-gold">credits.</span><br>Your result.</h1>
+        <p class="chooser-lead">Pick your semester, enter your ECUE grades out of 20, and get your moyenne, credits and pass status right away.</p>
+        <ul class="chooser-points" aria-label="Calculator features">
+          <li>Official coefficients</li>
+          <li>30 credits per semester</li>
+          <li>Instant pass / fail result</li>
+        </ul>
+      </div>
+
+      <div class="chooser-panel">
+        <p class="panel-kicker">Start here</p>
+        <h2 class="panel-title">Which semester are you calculating?</h2>
+
+        <div class="semester-grid" role="group" aria-label="Choose a semester">
+          <button class="semester-card" type="button" data-semester="1">
+            <span class="semester-num" aria-hidden="true">01</span>
+            <span class="semester-main">
+              <span class="semester-heading">
+                <span class="semester-name">Semester 1</span>
+                <span class="semester-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" width="16" height="16" fill="none"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </span>
+              <span class="semester-desc">Maths, algorithms, front-end web, study skills and one optional unit.</span>
+              <span class="semester-meta">
+                <span><b>6</b> UEs</span>
+                <span><b>13</b> ECUEs</span>
+                <span><b>30</b> credits</span>
+                <span><b>15</b> coef.</span>
+              </span>
+            </span>
+          </button>
+
+          <button class="semester-card" type="button" data-semester="2">
+            <span class="semester-num" aria-hidden="true">02</span>
+            <span class="semester-main">
+              <span class="semester-heading">
+                <span class="semester-name">Semester 2</span>
+                <span class="semester-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" width="16" height="16" fill="none"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </span>
+              <span class="semester-desc">Algorithms, object-oriented programming, networks, back-end web and databases.</span>
+              <span class="semester-meta">
+                <span><b>7</b> UEs</span>
+                <span><b>18</b> ECUEs</span>
+                <span><b>30</b> credits</span>
+                <span><b>15</b> coef.</span>
+              </span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="chooser-footer">
+      <span>ISET Radès · Licence LMD · Semester calculator</span>
+      <span>For guidance only. Confirm official decisions with the pedagogical service.</span>
+    </footer>
+  </section>
+
+
+  <section class="calculator" id="calculator" aria-labelledby="calc-title" hidden>
+    <header class="app-header">
+      <div class="header-inner">
+          <span class="brand__text">
+            <span class="brand__name">ISET RADÈS</span>
+            <span class="brand__sub">Institut Supérieur des Études Technologiques</span>
+          </span>
+        </a>
+        <div class="header-actions">
+          <span class="semester-pill"><span class="dot" aria-hidden="true"></span>Semester <b id="headerSemester">1</b></span>
+          <button class="btn btn--ghost" type="button" id="changeSemester">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true"><path d="M16 10H5M9 5.5 4.5 10 9 14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Change semester
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="calc-shell">
+      <section class="calc-intro">
+        <div>
+          <p class="eyebrow" id="calcEyebrow">Semester 1 · 30 credits</p>
+          <h1 id="calc-title" tabindex="-1">Semester 1 <span>grade sheet</span></h1>
+          <p id="calcLead">Enter each ECUE grade out of 20. The coefficients and credits below come from the official semester table.</p>
+        </div>
+        <div class="intro-actions">
+          <button class="btn btn--soft" type="button" id="resetGrades">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true"><path d="M15.5 8.2A6 6 0 1 0 16 11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M15.8 4.2v4.2h-4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Reset grades
+          </button>
+        </div>
+      </section>
+
+      <div class="calc-layout">
+        <section class="ue-list" id="ueList" aria-label="UE grade sheet"></section>
+
+        <aside class="calc-sidebar" aria-label="Result summary">
+          <div class="summary-card" id="summaryCard" data-state="pending">
+            <div class="summary-top">
+              <div class="summary-top-row">
+                <span class="summary-kicker">Semester moyenne</span>
+                <span class="live-pill" id="summaryMode" data-mode="ready">Ready</span>
+              </div>
+              <div class="gauge" id="gauge" data-state="pending" role="img" aria-label="Semester moyenne: no grades entered">
+                <div class="gauge-inner">
+                  <strong id="gaugeValue">—</strong>
+                  <span>/ 20</span>
+                </div>
+              </div>
+              <p class="gauge-caption" id="gaugeCaption">Enter your grades to begin.</p>
+            </div>
+
+            <div class="summary-body">
+              <div class="credit-stats">
+                <div class="stat stat--earned">
+                  <span>Credits acquired</span>
+                  <strong><span id="creditsEarned">0</span><small>/ 30</small></strong>
+                </div>
+                <div class="stat">
+                  <span>Still to acquire</span>
+                  <strong id="creditsRemaining">30</strong>
+                </div>
+              </div>
+
+              <div class="progress-block">
+                <div class="progress-label">
+                  <span>Grades entered</span>
+                  <span id="progressText">0 / 13</span>
+                </div>
+                <div class="progress-track" id="progressBar" role="progressbar" aria-label="Grades entered" aria-valuemin="0" aria-valuemax="13" aria-valuenow="0">
+                  <span class="progress-fill" id="progressFill"></span>
+                </div>
+              </div>
+
+              <div class="decision decision--pending" id="decisionCard" role="status" aria-live="polite">
+                <div class="decision-icon" id="decisionIcon" aria-hidden="true">…</div>
+                <div class="decision-copy">
+                  <span class="decision-word" id="decisionWord">In progress</span>
+                  <strong id="decisionTitle">Waiting for your grades</strong>
+                  <p id="decisionText">Enter your ECUE grades to see your moyenne, credits and result.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="formula-card">
+            <h2>How it is calculated</h2>
+            <ol class="formula-list">
+              <li><strong>UE moyenne</strong> = average of its ECUE grades, weighted by ECUE coefficients.</li>
+              <li><strong>Semester moyenne</strong> = average of UE moyennes, weighted by UE coefficients (total 15).</li>
+              <li><strong>Credits</strong> = a UE earns all its credits when its moyenne is 10.00 or more.</li>
+            </ol>
+          </div>
+        </aside>
+      </div>
+
+      <footer class="calc-footer">
+        <p><strong>One semester = 30 credits.</strong> This result covers the selected semester only. Annual L1/L2 rules can add conditions, so confirm your final progression with the pedagogical service.</p>
+        <span class="footer-right">ISET Radès · LMD calculator</span>
+      </footer>
+    </div>
+  </section>
+
+</main>
+<script src="script.js"></script>
+</body>
+</html>
